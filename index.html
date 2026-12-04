@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SNOOZE-BUDDY 9000™ — SPARK X (DE11)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="state-ringing">
+  <!-- Satirical Fake Loading Screen (Stalls at 99%, Drops to 94%, Finishes at 104%!) -->
+  <div id="fakeLoader" class="fake-loader" role="status" aria-live="polite">
+    <div class="loader-card">
+      <div class="loader-badge">⚡ SPARK X · DE11 · DUMBATHON</div>
+      <div class="loader-icon" id="loaderIcon">⏰</div>
+      <h1 class="loader-title">SNOOZE-BUDDY 9000™</h1>
+      <p class="loader-status" id="loaderStatus">Calibrating 10-minute snooze (actually 1 min)…</p>
+
+      <div class="loader-bar-track">
+        <div class="loader-bar-fill" id="loaderBarFill"></div>
+      </div>
+
+      <div class="loader-meta">
+        <span id="loaderSubNote">Preparing maximum helpfulness…</span>
+        <strong id="loaderPercent">0%</strong>
+      </div>
+
+      <button type="button" id="loaderSkipBtn" class="loader-skip-btn" data-judge-control="true">
+        ⚡ Skip Loading (PRO · ₹999)
+      </button>
+    </div>
+  </div>
+
+  <!-- Ambient Sky Backdrop (Sunrise Rays, Floating Clouds, Crescent Moon & Stars) -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="sky-orb"></div>
+    <div class="sun-rays"></div>
+    <div class="sky-clouds">
+      <div class="cloud cloud-1"></div>
+      <div class="cloud cloud-2"></div>
+      <div class="cloud cloud-3"></div>
+    </div>
+    <div class="alarm-pulse-ring ring-1"></div>
+    <div class="alarm-pulse-ring ring-2"></div>
+    <div class="snooze-stars">
+      <span>✦</span><span>✧</span><span>✦</span><span>⋆</span><span>✧</span><span>✦</span><span>⋆</span><span>✧</span>
+    </div>
+  </div>
+
+  <!-- Subtle Judge / Presentation Bar -->
+  <header class="judge-bar" aria-label="Dumbathon info bar">
+    <div class="judge-brand">
+      <span class="team-pill">⚡ SPARK X · DE11</span>
+      <span class="combo-tag">⏰ <strong>Alarm Snooze</strong></span>
+      <span class="combo-tag">⬆️ <strong>Arrow Keys + Escaping +</strong></span>
+      <span class="combo-tag">🤖 <strong>Too Helpful (Breaks Things)</strong></span>
+    </div>
+    <div class="judge-controls" title="Presentation helpers for judges">
+      <span class="judge-label">Demo:</span>
+      <button type="button" id="speedToggleBtn" class="judge-btn" data-judge-control="true">
+        1m = 60s (Real)
+      </button>
+      <button type="button" id="soundToggleBtn" class="judge-btn" data-judge-control="true">
+        🐔 Sound: ON
+      </button>
+      <button type="button" id="resetAlarmBtn" class="judge-btn" data-judge-control="true">
+        Ring Now
+      </button>
+      <button type="button" id="proOpenBtn" class="judge-btn pro-cta-btn" data-judge-control="true">
+        👑 Go Pro · ₹999
+      </button>
+    </div>
+  </header>
+
+  <!-- Floating Helpful Toast -->
+  <div id="mouseToast" class="helpful-toast" role="status" aria-live="polite" hidden>
+    <span class="toast-icon">🛡️</span>
+    <span id="mouseToastText">Helpful tip!</span>
+  </div>
+
+  <!-- Confetti, Comic FX & Premium Spam Layers -->
+  <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+  <div id="comicLayer" class="comic-layer" aria-hidden="true"></div>
+  <div id="spamLayer" class="spam-layer" aria-live="polite"></div>
+
+  <!-- Main Stage -->
+  <main class="stage" id="stage">
+    <!-- Escaping + Car & Smoke Arena -->
+    <div id="escapeArena" class="escape-arena" aria-hidden="false"></div>
+
+    <section class="alarm-rig" aria-label="Snooze-Buddy 9000 Alarm Clock">
+      <!-- Too Helpful AI Companion Speech Bubble (Sunny) -->
+      <aside class="buddy-card" id="buddyCard" aria-live="polite">
+        <div class="buddy-avatar" id="buddyAvatar" aria-hidden="true">
+          <span class="buddy-halo"></span>
+          <div class="buddy-face">
+            <span class="eye left"></span>
+            <span class="eye right"></span>
+            <span class="cheek left"></span>
+            <span class="cheek right"></span>
+            <span class="mouth"></span>
+          </div>
+          <span class="buddy-prop" id="buddyProp">🐔</span>
+        </div>
+        <div class="buddy-copy">
+          <div class="buddy-header">
+            <span class="buddy-name">SUNNY · Overly Helpful Sleep Coach</span>
+            <span class="buddy-badge" id="buddyBadge">CARING MODE</span>
+          </div>
+          <p class="buddy-message" id="buddyMessage">
+            GOOD MORNING SUNSHINE!! ☀️ Click <strong>+</strong> or press <strong>↑</strong> to add snooze, or smash <strong>Zzz / →</strong> for a "10-min" nap. Try clicking <strong>+</strong> past 3 mins to see my special car upgrade! 🏎️
+          </p>
+        </div>
+      </aside>
+
+      <!-- Physical Retro-Modern Bedside Alarm Clock Hardware -->
+      <div class="clock-wrapper">
+        <!-- Twin Physical Alarm Bells + Hammer on Top -->
+        <div class="clock-bells" aria-hidden="true">
+          <div class="bell bell-left">
+            <span class="bell-shine"></span>
+          </div>
+          <div class="bell-hammer">
+            <span class="hammer-head"></span>
+          </div>
+          <div class="bell bell-right">
+            <span class="bell-shine"></span>
+          </div>
+          <!-- Floating Zzz bubbles during snooze -->
+          <div class="floating-zzz">
+            <span>Z</span><span>z</span><span>z</span>
+          </div>
+        </div>
+
+        <div class="clock-chassis" id="clockChassis">
+          <!-- Top Hardware Plate: Speaker Grille + Model Name + Status LED -->
+          <div class="chassis-top">
+            <div class="speaker-grille" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="model-plate">SNOOZE-BUDDY 9000™</div>
+            <div class="status-led-group">
+              <span class="status-led" id="statusLed"></span>
+              <span class="status-led-text" id="statusLedText">ALARM ACTIVE</span>
+            </div>
+          </div>
+
+          <!-- Recessed OLED Display Screen -->
+          <div class="oled-bezel">
+            <div class="oled-screen" id="oledScreen">
+              <div class="oled-glass-glare" aria-hidden="true"></div>
+
+              <div class="oled-top-row">
+                <span class="oled-chip" id="modeChip">🔔 RINGING · 07:00 AM</span>
+                <div class="oled-audio-group">
+                  <div class="chicken-eq" id="chickenEq" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <span class="oled-chip subtle" id="audioChip">🔇 CLICK OR PRESS ARROW FOR SOUND</span>
+                </div>
+              </div>
+
+              <!-- Main Giant Digital Clock / Countdown Display -->
+              <div class="time-display-wrap">
+                <div class="time-display" id="timeDisplay">07:00</div>
+                <div class="time-meridiem" id="timeMeridiem">AM</div>
+              </div>
+
+              <!-- Dynamic Status Banner -->
+              <div class="oled-banner" id="oledBanner">
+                CLICK <strong>+</strong> OR PRESS <strong>↑</strong> TO ADD SNOOZE · <strong>↑</strong> BYPASSES 3m LIMIT
+              </div>
+
+              <!-- Snooze Selection Meter (0 to 3+ mins) -->
+              <div class="snooze-meter-row" id="snoozeMeterRow">
+                <div class="meter-label">
+                  <span>SNOOZE SELECTED</span>
+                  <strong id="snoozeSelectedText">0 min</strong>
+                </div>
+                <div class="meter-pips" id="meterPips" aria-label="Snooze minutes selected">
+                  <div class="pip" data-pip="1"><span>1m</span></div>
+                  <div class="pip" data-pip="2"><span>2m</span></div>
+                  <div class="pip" data-pip="3"><span>3m</span></div>
+                  <div class="pip pip-forbidden" id="pipForbidden"><span>4m+ (↑ ONLY)</span></div>
+                </div>
+              </div>
+
+              <!-- Fake 10m Snooze Progress Bar -->
+              <div class="snooze-progress-wrap" id="snoozeProgressWrap" hidden>
+                <div class="progress-meta">
+                  <span id="snoozeHeadline">🎁 FREE HELPFUL UPGRADE: 10 MINS SNOOZED!</span>
+                  <span id="snoozeSublabel">Enjoy your 10 minutes!</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="snoozeProgressFill"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tactile Control Dock on the Clock -->
+          <div class="clock-dock">
+            <!-- Dock Slot for + Button (transforms into getaway car > 3m!) -->
+            <div class="dock-slot" id="plusDockSlot">
+              <div class="dock-ghost" id="plusGhost" hidden>
+                <span>🏎️ + Drove Off!</span>
+                <small>Use ↑ key instead</small>
+              </div>
+              <div class="alarm-btn btn-plus" id="plusBtn" role="button" aria-label="Increase snooze (Up Arrow)">
+                <!-- Car Transformation Kit -->
+                <div class="car-kit" aria-hidden="true">
+                  <span class="car-spoiler"></span>
+                  <div class="car-roof">
+                    <span class="car-windshield"></span>
+                  </div>
+                  <span class="car-headlight"></span>
+                  <span class="car-taillight"></span>
+                  <span class="car-exhaust"></span>
+                  <span class="car-plate">NO-4M</span>
+                  <div class="car-tyres">
+                    <span class="car-tyre front"><span class="tyre-rim"></span></span>
+                    <span class="car-tyre rear"><span class="tyre-rim"></span></span>
+                  </div>
+                </div>
+                <span class="key-badge">↑</span>
+                <span class="btn-main">+</span>
+                <span class="btn-sub" id="plusBtnSub">SNOOZE +1m</span>
+              </div>
+            </div>
+
+            <div class="alarm-btn btn-minus" id="minusBtn" role="button" aria-label="Decrease snooze (Down Arrow)">
+              <span class="key-badge">↓</span>
+              <span class="btn-main">−</span>
+              <span class="btn-sub">LESS SNOOZE</span>
+            </div>
+
+            <div class="alarm-btn btn-snooze ready" id="snoozeBtn" role="button" aria-label="Confirm snooze (Right Arrow)">
+              <span class="key-badge">→</span>
+              <span class="snooze-ribbon">10m*</span>
+              <span class="btn-main">Zzz</span>
+              <span class="btn-sub" id="snoozeBtnSub">SNOOZE 1m</span>
+            </div>
+
+            <div class="alarm-btn btn-awake" id="awakeBtn" role="button" aria-label="Dismiss alarm (Left Arrow)">
+              <span class="key-badge">←</span>
+              <span class="btn-main">☀️</span>
+              <span class="btn-sub" id="awakeBtnSub">I'M AWAKE</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rubber Clock Feet -->
+        <div class="clock-feet" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+
+      <!-- Bottom Mechanical Arrow-Key Controller + Dumbathon Live Stats -->
+      <div class="controller-strip">
+        <div class="arrow-cluster" aria-label="Arrow keys visual indicator">
+          <div class="arrow-row top">
+            <div class="keycap" id="keyUp" title="Increase Snooze (bypasses 3m limit!)">
+              <span class="cap-arrow">↑</span>
+              <span class="cap-label">+1m</span>
+            </div>
+          </div>
+          <div class="arrow-row bottom">
+            <div class="keycap" id="keyLeft" title="Try to dismiss alarm">
+              <span class="cap-arrow">←</span>
+              <span class="cap-label">Awake</span>
+            </div>
+            <div class="keycap" id="keyDown" title="Decrease Snooze">
+              <span class="cap-arrow">↓</span>
+              <span class="cap-label">−1m</span>
+            </div>
+            <div class="keycap" id="keyRight" title="Snooze 1m (displays 10m!)">
+              <span class="cap-arrow">→</span>
+              <span class="cap-label">Zzz</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="helpful-stats">
+          <div class="stat-pill stat-pill-car">
+            <span class="stat-label">🏎️ Car Escapes (&gt;3m)</span>
+            <strong class="stat-value" id="statDodges">0</strong>
+          </div>
+          <div class="stat-pill stat-pill-betray">
+            <span class="stat-label">⏰ 10m Betrayals</span>
+            <strong class="stat-value" id="statBetrayals">0</strong>
+          </div>
+          <div class="stat-pill stat-pill-broken">
+            <span class="stat-label">🔧 Broken While Helping</span>
+            <strong class="stat-value" id="statBroken">0</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Satirical Premium Upsell Strip -->
+      <div class="pro-upsell-strip" id="proUpsellStrip">
+        <div class="pro-upsell-copy">
+          <span class="pro-crown">👑 PRO</span>
+          <span>Want a <strong>normal alarm</strong> that doesn't drive away, lie, or scream like a chicken?</span>
+        </div>
+        <button type="button" id="proStripBtn" class="pro-strip-btn" data-judge-control="true">
+          Unlock Normal Mode · Only ₹999
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Parody Premium Modal (₹999 to Work Normally!) -->
+  <div id="proModalOverlay" class="pro-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="proModalTitle" hidden>
+    <div class="pro-modal">
+      <button type="button" id="proCloseBtn" class="pro-close-btn" aria-label="Close modal" data-judge-control="true">✕</button>
+
+      <div id="proOfferView">
+        <div class="pro-pill-badge">✨ LIMITED MORNING OFFER · 90% OFF</div>
+        <h2 id="proModalTitle" class="pro-title">SNOOZE-BUDDY PRO™</h2>
+        <p class="pro-subtitle">Finally make your alarm clock work like a basic normal alarm!</p>
+
+        <div class="pro-price-box">
+          <span class="pro-price-old">₹9,999</span>
+          <span class="pro-price-now">₹999</span>
+          <span class="pro-price-period">/ morning*</span>
+        </div>
+
+        <ul class="pro-feature-list">
+          <li><span>🏎️</span> <strong>Stationary <code>+</code> Button</strong> — We remove the tyres, engine &amp; smoke</li>
+          <li><span>⏰</span> <strong>Honest Snooze Timer</strong> — 10 mins actually lasts 10 mins (not 1!)</li>
+          <li><span>🐔</span> <strong>Chicken-Free Audio</strong> — Mutes the rooster &amp; replaces with normal beep</li>
+          <li><span>🙃</span> <strong>Normal Off Button</strong> — No 150% volume spikes or upside-down screens</li>
+          <li><span>🤫</span> <strong>Silence Sunny</strong> — Zero unsolicited morning wellness "help"</li>
+        </ul>
+
+        <button type="button" id="proPayBtn" class="pro-pay-btn" data-judge-control="true">
+          👑 Pay ₹999 &amp; Work Normally
+        </button>
+        <button type="button" id="proDeclineBtn" class="pro-decline-btn" data-judge-control="true">
+          No thanks, I enjoy suffering for free
+        </button>
+      </div>
+
+      <div id="proResultView" class="pro-result-view" hidden>
+        <div class="pro-result-icon">💸</div>
+        <h3 class="pro-result-title">₹999 HELPFULLY REFUNDED!!</h3>
+        <p class="pro-result-desc" id="proResultDesc">
+          Whoa!! You tried to spend <strong>₹999</strong> just to make an alarm work normally?! I blocked your payment to protect your bank account!! Financial wellness &gt; normal alarm! You're SO welcome!! 💖
+        </p>
+        <div class="pro-receipt-tag">🔧 Side Effect: Refunding it accidentally made the chicken louder.</div>
+        <button type="button" id="proDoneBtn" class="pro-pay-btn" data-judge-control="true">
+          Accept My Fate &amp; Return to Chaos 🐔
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
